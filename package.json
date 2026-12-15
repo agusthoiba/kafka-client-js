@@ -1,7 +1,10 @@
 {
   "name": "kafka-client-js",
+  "main": "src/index.ts",
   "module": "src/index.ts",
+  "types": "src/index.ts",
   "type": "module",
+  "version": "0.0.1",
   "scripts": {
     "setup:native": "cd node_modules/@confluentinc/kafka-javascript && node ../../@mapbox/node-pre-gyp/bin/node-pre-gyp install --update-binary",
     "producer": "node --disable-warning=ExperimentalWarning --experimental-transform-types examples/producer.ts",

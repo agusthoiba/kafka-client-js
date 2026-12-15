@@ -1,22 +1,27 @@
 import { KafkaJS } from '@confluentinc/kafka-javascript';
 
+import defaultKafkaConfig, {
+  producerConfig as defaultProducerConfig,
+} from './config.ts';
+
 export class KafkaProducer {
+  private kafkaConfig: KafkaJS.KafkaConfig;
+  private producerConfig: KafkaJS.ProducerConfig;
   private producer;
 
-  constructor(private brokers: string[]) {
+  constructor(
+    kafkaConfig: KafkaJS.KafkaConfig = defaultKafkaConfig,
+    producerConfig: KafkaJS.ProducerConfig = defaultProducerConfig,
+  ) {
+    this.kafkaConfig = kafkaConfig;
+    this.producerConfig = producerConfig;
+
     const kafka = new KafkaJS.Kafka({
-      kafkaJS: {
-        brokers: brokers,
-        // sasl:
-      }
+      kafkaJS: kafkaConfig,
     });
 
     this.producer = kafka.producer({
-      kafkaJS: {
-        allowAutoTopicCreation: true,
-        acks: 1,
-        compression: KafkaJS.CompressionTypes.GZIP,
-      }
+      kafkaJS: producerConfig,
     });
   }
 
